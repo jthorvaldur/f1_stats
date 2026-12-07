@@ -65,7 +65,7 @@
   @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .hero { padding: 40px 16px 24px; } .section { padding: 24px 16px; } }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"F1 2026 — Prediction Markets and Edge Detection","description":"Model vs Polymarket odds comparison. Edge detection, Kelly criterion sizing, and expected value analysis for F1 2026.","author":{"@type":"Person","name":"Joel Thorarinson","url":"https://jthorvaldur.github.io"},"dateModified":"2026-11-30","url":"https://jthorvaldur.github.io/f1_stats/markets.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"F1 2026 — Prediction Markets and Edge Detection","description":"Model vs Polymarket odds comparison. Edge detection, Kelly criterion sizing, and expected value analysis for F1 2026.","author":{"@type":"Person","name":"Joel Thorarinson","url":"https://jthorvaldur.github.io"},"dateModified":"2026-12-07","url":"https://jthorvaldur.github.io/f1_stats/markets.html"}
 </script>
 </head>
 <body>
@@ -81,51 +81,6 @@
   </div>
 </div>
 
-<!-- ── Next Race ──────────────────────────────── -->
-<div class="section">
-  <h2>Next Race: Abu Dhabi Grand Prix</h2>
-  <p class="section-sub">Round 23 &middot; 2026-12-06 &middot; Yas Marina Circuit, Abu Dhabi</p>
-
-  <div class="grid grid-4" id="raceStats">
-    <div class="card">
-      <div class="card-title">Best Edge (Model)</div>
-      <div class="stat-sm ok" id="bestEdgeDriver">--</div>
-      <div class="stat-label" id="bestEdgeVal">computing...</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Biggest Overpriced</div>
-      <div class="stat-sm neg" id="worstEdgeDriver">--</div>
-      <div class="stat-label" id="worstEdgeVal">market too high</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Market Favorite</div>
-      <div class="stat-sm" id="marketFav">--</div>
-      <div class="stat-label" id="marketFavProb">--</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Model Favorite</div>
-      <div class="stat-sm" id="modelFav">--</div>
-      <div class="stat-label" id="modelFavProb">--</div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:16px;">
-    <div class="card-title">Model vs Market — Race Winner</div>
-    <div class="chart-container">
-      <canvas id="edgeChart"></canvas>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Edge Detection Table — Abu Dhabi Grand Prix</div>
-    <table>
-      <thead>
-        <tr><th>Driver</th><th>Model %</th><th>Market %</th><th>Edge</th><th>EV/$1</th><th>Kelly %</th><th>Signal</th></tr>
-      </thead>
-      <tbody id="raceEdgeTable"></tbody>
-    </table>
-  </div>
-</div>
 
 <!-- ── Championship ──────────────────────────── -->
 <div class="section section-divider">
@@ -184,7 +139,7 @@
     <div class="card">
       <div class="card-title">Model Limitations</div>
       <div style="font-size:12px;color:#c9d1d9;line-height:1.7;">
-        Our model uses current-season form only (22 races). It does not account for circuit-specific performance, weather, car upgrades, or team orders. The market aggregates thousands of informed opinions. Treat edge signals as research starting points, not trading recommendations.
+        Our model uses current-season form only (23 races). It does not account for circuit-specific performance, weather, car upgrades, or team orders. The market aggregates thousands of informed opinions. Treat edge signals as research starting points, not trading recommendations.
       </div>
     </div>
     <div class="card">
@@ -197,29 +152,29 @@
 </div>
 
 <div class="callout callout-amber">
-  <strong>Disclaimer:</strong> This is an analytical comparison between a statistical model and prediction market prices. It is not financial advice. Prediction markets involve real money and risk. The model's edge estimates are based on 22 races of data — a small sample. Past edge does not predict future edge.
+  <strong>Disclaimer:</strong> This is an analytical comparison between a statistical model and prediction market prices. It is not financial advice. Prediction markets involve real money and risk. The model's edge estimates are based on 23 races of data — a small sample. Past edge does not predict future edge.
 </div>
 
 <footer>
-  Model: f1stats form/momentum/consistency &middot; Market: <a href="https://polymarket.com/predictions/formula1">Polymarket</a> &middot; Generated 2026-11-30 &middot; <a href="https://github.com/jthorvaldur/f1_stats">Source</a>
+  Model: f1stats form/momentum/consistency &middot; Market: <a href="https://polymarket.com/predictions/formula1">Polymarket</a> &middot; Generated 2026-12-07 &middot; <a href="https://github.com/jthorvaldur/f1_stats">Source</a>
 </footer>
 
 <script>
 (function() {
   const drivers = [
-    {name:'Antonelli', fullName:'Andrea Kimi Antonelli', pts:427, wins:10, team:'Mercedes', color:'#00d2be', pos:1},
-    {name:'Verstappen', fullName:'Max Verstappen', pts:316, wins:4, team:'Red Bull', color:'#3671C6', pos:2},
-    {name:'Russell', fullName:'George Russell', pts:282, wins:3, team:'Mercedes', color:'#00d2be', pos:3},
-    {name:'Hamilton', fullName:'Lewis Hamilton', pts:275, wins:1, team:'Ferrari', color:'#dc143c', pos:4},
-    {name:'Norris', fullName:'Lando Norris', pts:274, wins:3, team:'McLaren', color:'#ff8700', pos:5},
-    {name:'Leclerc', fullName:'Charles Leclerc', pts:256, wins:1, team:'Ferrari', color:'#dc143c', pos:6},
-    {name:'Piastri', fullName:'Oscar Piastri', pts:182, wins:0, team:'McLaren', color:'#ff8700', pos:7},
-    {name:'Hadjar', fullName:'Isack Hadjar', pts:126, wins:0, team:'Red Bull', color:'#3671C6', pos:8},
+    {name:'Antonelli', fullName:'Andrea Kimi Antonelli', pts:442, wins:10, team:'Mercedes', color:'#00d2be', pos:1},
+    {name:'Verstappen', fullName:'Max Verstappen', pts:341, wins:5, team:'Red Bull', color:'#3671C6', pos:2},
+    {name:'Russell', fullName:'George Russell', pts:294, wins:3, team:'Mercedes', color:'#00d2be', pos:3},
+    {name:'Norris', fullName:'Lando Norris', pts:284, wins:3, team:'McLaren', color:'#ff8700', pos:4},
+    {name:'Hamilton', fullName:'Lewis Hamilton', pts:283, wins:1, team:'Ferrari', color:'#dc143c', pos:5},
+    {name:'Leclerc', fullName:'Charles Leclerc', pts:262, wins:1, team:'Ferrari', color:'#dc143c', pos:6},
+    {name:'Piastri', fullName:'Oscar Piastri', pts:200, wins:0, team:'McLaren', color:'#ff8700', pos:7},
+    {name:'Hadjar', fullName:'Isack Hadjar', pts:130, wins:0, team:'Red Bull', color:'#3671C6', pos:8},
     {name:'Lawson', fullName:'Liam Lawson', pts:91, wins:0, team:'RB', color:'#6692ff', pos:9},
-    {name:'Gasly', fullName:'Pierre Gasly', pts:52, wins:0, team:'Alpine', color:'#0090ff', pos:10},
+    {name:'Gasly', fullName:'Pierre Gasly', pts:54, wins:0, team:'Alpine', color:'#0090ff', pos:10},
     {name:'Lindblad', fullName:'Arvid Lindblad', pts:38, wins:0, team:'RB', color:'#6692ff', pos:11},
     {name:'Colapinto', fullName:'Franco Colapinto', pts:35, wins:0, team:'Alpine', color:'#0090ff', pos:12},
-    {name:'Bearman', fullName:'Oliver Bearman', pts:23, wins:0, team:'Haas', color:'#b6babd', pos:13},
+    {name:'Bearman', fullName:'Oliver Bearman', pts:24, wins:0, team:'Haas', color:'#b6babd', pos:13},
     {name:'Bortoleto', fullName:'Gabriel Bortoleto', pts:15, wins:0, team:'Audi', color:'#00e701', pos:14},
     {name:'Hülkenberg', fullName:'Nico Hülkenberg', pts:14, wins:0, team:'Audi', color:'#00e701', pos:15},
     {name:'Sainz', fullName:'Carlos Sainz', pts:11, wins:0, team:'Williams', color:'#64c4ff', pos:16},
@@ -236,7 +191,7 @@
 
   const raceOdds = [];
   const wdcOdds = [{"driver": "Kimi Antonelli", "market_prob": 1.0, "volume": "5890728.6423809985"}];
-  const currentRound = 22;
+  const currentRound = 23;
   const totalRounds = 24;
 
   // ── Model probabilities (same as prediction.html) ──────
